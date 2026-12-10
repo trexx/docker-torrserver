@@ -6,10 +6,10 @@
   ],
   "packageRules": [
     {
-      "description": "The web UI builds with react-scripts 4, which needs Node 16 (as upstream's Dockerfile)",
+      "description": "Keep the front stage on upstream's Node major (node:20-alpine since MatriX.152); raise this when upstream's Dockerfile does",
       "matchDatasources": ["docker"],
       "matchPackageNames": ["node"],
-      "allowedVersions": "<17"
+      "allowedVersions": "<21"
     },
     {
       "enabled": false,
