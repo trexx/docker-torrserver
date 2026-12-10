@@ -15,8 +15,12 @@ COPY --from=source /tmp/src/web /tmp/src
 
 WORKDIR /tmp/src/
 
-RUN --mount=type=cache,target=/usr/local/share/.cache/yarn \ 
-  yarn install
+# --ignore-engines: transitive deps (node-releases >= 2.0.66) now declare
+# "node": ">=18" and yarn refuses Node 16 outright. node-releases is a JSON data
+# package for browserslist, so the engines field is a declaration, not a real
+# requirement; a genuine incompatibility would still fail `yarn run build`.
+RUN --mount=type=cache,target=/usr/local/share/.cache/yarn \
+  yarn install --ignore-engines
 
 RUN yarn run build
 
